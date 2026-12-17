@@ -1,817 +1,837 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - My Portfolio</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emir Ekhsan — Senior Software Developer</title>
+<meta name="description" content="Emir Ekhsan — Senior Software Developer portfolio" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     THEME — change these to re-skin the whole template
+     ============================================================ */
+  :root {
+    --bg: #05060f;
+    --bg-2: #0a0c1d;
+    --panel: rgba(14, 18, 40, 0.55);
+    --border: rgba(120, 160, 255, 0.16);
+    --text: #e6ecff;
+    --muted: #8a93b8;
+    --c1: #00f0ff;   /* primary neon (cyan)   */
+    --c2: #ff2bd6;   /* secondary neon (pink) */
+    --c3: #7b5cff;   /* accent (violet)       */
+    --glow: 0 0 18px rgba(0, 240, 255, .45);
+    --radius: 18px;
+    --font-display: "Orbitron", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
 
-  <!-- Favicons -->
-  <link href="img/favicon.png" rel="icon">
-  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(ellipse at 20% 0%, #10143a 0%, var(--bg) 55%) fixed, var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  @media (hover: none) { body { cursor: auto; } .cursor, .cursor-dot { display: none; } }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  ::selection { background: var(--c2); color: #fff; }
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  /* ---------- 3D background canvas ---------- */
+  #bg3d { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; }
+  .grid-floor {
+    position: fixed; left: -50%; right: -50%; bottom: -10vh; height: 60vh; z-index: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,240,255,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,.18) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(70deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 80%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 80%);
+    animation: gridMove 4s linear infinite;
+    opacity: .5;
+  }
+  @keyframes gridMove { to { background-position: 0 60px, 0 0; } }
+  .scanlines {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .05;
+    background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px);
+  }
 
-  <!-- Vendor CSS Files -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="vendor/aos/aos.css" rel="stylesheet">
-  <link href="vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  main, header, footer { position: relative; z-index: 2; }
 
-  <!-- Main CSS File -->
-  <link href="css/main.css" rel="stylesheet">
+  /* ---------- Custom cursor ---------- */
+  .cursor, .cursor-dot { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 1000; border-radius: 50%; }
+  .cursor { width: 38px; height: 38px; border: 1.5px solid var(--c1); box-shadow: var(--glow);
+    transform: translate(-50%, -50%); transition: width .2s, height .2s, border-color .2s; mix-blend-mode: screen; }
+  .cursor.hover { width: 64px; height: 64px; border-color: var(--c2); }
+  .cursor-dot { width: 6px; height: 6px; background: var(--c1); transform: translate(-50%, -50%); }
 
-  <!-- =======================================================
-  * Template Name: MyResume
-  * Template URL: https://bootstrapmade.com/free-html-bootstrap-template-my-resume/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  /* ---------- Loader ---------- */
+  .loader { position: fixed; inset: 0; z-index: 2000; background: var(--bg); display: grid; place-items: center;
+    transition: opacity .8s ease, visibility .8s; }
+  .loader.done { opacity: 0; visibility: hidden; }
+  .loader-inner { text-align: center; font-family: var(--font-mono); color: var(--c1); letter-spacing: .2em; font-size: .8rem; }
+  .loader-bar { width: 220px; height: 2px; background: rgba(255,255,255,.08); margin: 16px auto 0; overflow: hidden; }
+  .loader-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c1), var(--c2)); box-shadow: var(--glow); transition: width .2s; }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100;
+    width: min(1100px, calc(100% - 32px));
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; border-radius: 999px;
+    background: rgba(8, 10, 28, .55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+  }
+  .logo { font-family: var(--font-display); font-weight: 900; letter-spacing: .12em; font-size: 1.05rem; }
+  .logo span { color: var(--c1); text-shadow: var(--glow); }
+  nav ul { display: flex; gap: 6px; list-style: none; }
+  nav a { font-size: .85rem; color: var(--muted); padding: 8px 14px; border-radius: 999px; transition: color .25s, background .25s; }
+  nav a:hover, nav a.active { color: var(--text); background: rgba(0,240,255,.08); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+  @media (max-width: 820px) {
+    .menu-btn { display: block; }
+    nav ul { position: absolute; top: 64px; right: 0; flex-direction: column; padding: 12px; min-width: 200px;
+      background: rgba(8,10,28,.95); border: 1px solid var(--border); border-radius: 16px;
+      opacity: 0; pointer-events: none; transform: translateY(-8px); transition: .25s; }
+    nav ul.open { opacity: 1; pointer-events: auto; transform: none; }
+  }
+
+  /* ---------- Layout ---------- */
+  section { min-height: 100vh; padding: 120px 24px 80px; display: flex; align-items: center; }
+  .container { width: min(1100px, 100%); margin: 0 auto; }
+  .section-tag { font-family: var(--font-mono); color: var(--c1); font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; }
+  .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 10px 0 40px; }
+  .section-title .grad { background: linear-gradient(90deg, var(--c1), var(--c3), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Hero ---------- */
+  #home { min-height: 100vh; }
+  .hero { max-width: 720px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: .78rem;
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--muted); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #2bff88; box-shadow: 0 0 10px #2bff88; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .hero h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.6rem, 7.5vw, 5.6rem); line-height: 1; margin: 22px 0 18px; letter-spacing: .02em; }
+  .glitch { position: relative; display: inline-block; color: var(--text); }
+  .glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; overflow: hidden; }
+  .glitch::before { color: var(--c1); transform: translate(-2px, 0); clip-path: inset(0 0 60% 0); animation: glitch 3.2s infinite steps(1); }
+  .glitch::after  { color: var(--c2); transform: translate(2px, 0);  clip-path: inset(55% 0 0 0); animation: glitch 2.7s infinite reverse steps(1); }
+  @keyframes glitch {
+    0%, 88%, 100% { transform: translate(0); opacity: 0; }
+    90% { transform: translate(-4px, 1px); opacity: .9; }
+    93% { transform: translate(4px, -1px); opacity: .9; }
+    96% { transform: translate(-2px, 0); opacity: .9; }
+  }
+  .role { font-family: var(--font-mono); font-size: clamp(1rem, 2.2vw, 1.3rem); color: var(--muted); min-height: 1.8em; }
+  .role b { color: var(--c1); font-weight: 500; }
+  .role .caret { display: inline-block; width: 10px; height: 1.1em; background: var(--c1); vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.lead { color: var(--muted); max-width: 560px; margin: 18px 0 34px; font-size: 1.05rem; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px;
+    font-family: var(--font-display); font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700;
+    border: 1px solid var(--c1); color: var(--c1); overflow: hidden; transition: color .3s, box-shadow .3s, transform .2s; cursor: none; background: transparent; }
+  .btn::before { content: ""; position: absolute; inset: 0; background: var(--c1); transform: translateX(-101%); transition: transform .35s ease; z-index: -1; }
+  .btn:hover { color: var(--bg); box-shadow: var(--glow); }
+  .btn:hover::before { transform: none; }
+  .btn.alt { border-color: var(--border); color: var(--text); background: var(--panel); }
+  .btn.alt::before { background: linear-gradient(90deg, var(--c3), var(--c2)); }
+  .btn.alt:hover { color: #fff; }
+  .scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: .7rem; color: var(--muted); letter-spacing: .3em; text-align: center; }
+  .scroll-hint::after { content: ""; display: block; width: 1px; height: 40px; margin: 10px auto 0; background: linear-gradient(var(--c1), transparent); animation: drop 1.8s infinite; }
+  @keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- Glass panel + 3D tilt ---------- */
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .tilt { transform-style: preserve-3d; transition: transform .15s ease-out, box-shadow .3s, border-color .3s; will-change: transform; position: relative; }
+  .tilt:hover { border-color: rgba(0,240,255,.45); box-shadow: 0 20px 60px -20px rgba(0,240,255,.35); }
+  .tilt .glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.18), transparent 50%); }
+  .tilt:hover .glare { opacity: 1; }
+  .pop { transform: translateZ(40px); }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+  .avatar-wrap { aspect-ratio: 1; padding: 22px; }
+  .avatar { width: 100%; height: 100%; border-radius: 14px; position: relative; overflow: hidden;
+    background: conic-gradient(from 180deg, var(--c1), var(--c3), var(--c2), var(--c1)); display: grid; place-items: center; }
+  .avatar::after { content: ""; position: absolute; inset: 3px; border-radius: 12px; background: var(--bg-2); }
+  .avatar .initials { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 8vw, 5rem);
+    background: linear-gradient(135deg, var(--c1), var(--c2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Swap the initials for a photo: <img src="me.jpg" alt="Emir Ekhsan" style="position:relative;z-index:1;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:12px"> */
+  .about-text p { color: var(--muted); margin-bottom: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .stat { padding: 20px; text-align: center; }
+  .stat .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--c1); text-shadow: var(--glow); }
+  .stat .lbl { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skill-card { padding: 28px; }
+  .skill-card .icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(0,240,255,.15), rgba(255,43,214,.15)); border: 1px solid var(--border); }
+  .skill-card h3 { font-family: var(--font-display); font-size: 1rem; letter-spacing: .06em; margin-bottom: 14px; }
+  .bar { margin: 12px 0; }
+  .bar .row { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 6px; font-family: var(--font-mono); }
+  .bar .track { height: 6px; background: rgba(255,255,255,.06); border-radius: 99px; overflow: hidden; }
+  .bar .fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--c1), var(--c2)); box-shadow: var(--glow); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; justify-content: center; }
+  .chip { font-family: var(--font-mono); font-size: .78rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--panel); transition: .25s; }
+  .chip:hover { color: var(--c1); border-color: var(--c1); box-shadow: var(--glow); }
+
+  /* ---------- Projects ---------- */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filters button { font-family: var(--font-mono); font-size: .8rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--muted); cursor: none; transition: .25s; }
+  .filters button.active, .filters button:hover { color: var(--bg); background: var(--c1); border-color: var(--c1); }
+  /* 3D project slider (coverflow) */
+  .slider { position: relative; perspective: 1400px; outline: none; }
+  .slider-stage { position: relative; height: 520px; transform-style: preserve-3d; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .slide { position: absolute; top: 20px; left: 50%; width: min(380px, 76vw); transform: translateX(-50%);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; transform-style: preserve-3d; cursor: none; }
+  .slide.is-hidden { display: none; }
+  .slide .project { height: 100%; }
+  .slide:not(.active) .project { pointer-events: none; }
+  .slide.active .project { border-color: rgba(0,240,255,.5); box-shadow: 0 30px 80px -25px rgba(0,240,255,.45), 0 0 0 1px rgba(0,240,255,.15); }
+  .slide-reflect { position: absolute; left: 6%; right: 6%; bottom: -28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0,240,255,.35), transparent 70%); filter: blur(6px); opacity: 0; transition: opacity .6s; }
+  .slide.active .slide-reflect { opacity: 1; }
+  .nav-arrow { position: absolute; top: 50%; z-index: 30; width: 54px; height: 54px; border-radius: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; font-size: 1.5rem; color: var(--c1); cursor: none;
+    background: rgba(8,10,28,.7); border: 1px solid var(--c1); box-shadow: var(--glow); backdrop-filter: blur(8px); transition: .25s; }
+  .nav-arrow:hover { background: var(--c1); color: var(--bg); transform: translateY(-50%) scale(1.08); }
+  .nav-arrow.prev { left: 0; } .nav-arrow.next { right: 0; }
+  .slider-ui { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 26px; }
+  .dots { display: flex; gap: 10px; }
+  .dots button { width: 10px; height: 10px; border-radius: 99px; border: 0; background: rgba(255,255,255,.18); cursor: none; transition: width .35s, background .35s; padding: 0; }
+  .dots button.active { width: 34px; background: linear-gradient(90deg, var(--c1), var(--c2)); box-shadow: var(--glow); }
+  .counter { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); letter-spacing: .15em; }
+  .counter b { color: var(--c1); font-weight: 500; }
+  .progress { width: 120px; height: 2px; background: rgba(255,255,255,.08); overflow: hidden; border-radius: 2px; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--c1); box-shadow: var(--glow); }
+  @media (max-width: 700px) { .nav-arrow { width: 42px; height: 42px; font-size: 1.2rem; top: auto; bottom: -70px; transform: none; }
+    .nav-arrow:hover { transform: scale(1.05); } .nav-arrow.prev { left: 4px; } .nav-arrow.next { right: 4px; } }
+  .project { overflow: hidden; display: flex; flex-direction: column; transition: transform .15s ease-out, opacity .4s, box-shadow .3s, border-color .3s; }
+  .project.hide { display: none; }
+  .thumb { aspect-ratio: 16/10; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .thumb .shape { width: 70px; height: 70px; border: 2px solid rgba(255,255,255,.8); transform: rotate(45deg); animation: spin 10s linear infinite; box-shadow: 0 0 30px rgba(255,255,255,.4); }
+  .thumb.t2 .shape { border-radius: 50%; border-style: dashed; }
+  .thumb.t3 .shape { width: 0; height: 0; border: 0; border-left: 42px solid transparent; border-right: 42px solid transparent; border-bottom: 72px solid rgba(255,255,255,.85); box-shadow: none; filter: drop-shadow(0 0 14px rgba(255,255,255,.6)); }
+  @keyframes spin { to { transform: rotate(405deg); } }
+  .thumb.t1 { background: linear-gradient(135deg, #00c6ff 0%, #7b5cff 100%); }
+  .thumb.t2 { background: linear-gradient(135deg, #ff2bd6 0%, #7b5cff 100%); }
+  .thumb.t3 { background: linear-gradient(135deg, #00f0ff 0%, #2bff88 100%); }
+  .thumb.t4 { background: linear-gradient(135deg, #ff8a00 0%, #ff2bd6 100%); }
+  /* Replace a .thumb's content with <img src="project.jpg" alt="" style="width:100%;height:100%;object-fit:cover"> */
+  .project-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .project-body .cat { font-family: var(--font-mono); font-size: .72rem; color: var(--c2); letter-spacing: .15em; text-transform: uppercase; }
+  .project-body h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 6px 0 10px; }
+  .project-body p { color: var(--muted); font-size: .92rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+  .tags span { font-family: var(--font-mono); font-size: .7rem; padding: 3px 9px; border-radius: 6px; background: rgba(0,240,255,.08); color: var(--c1); }
+  .links { display: flex; gap: 16px; font-size: .85rem; font-family: var(--font-mono); }
+  .links a { color: var(--text); border-bottom: 1px solid transparent; transition: .2s; }
+  .links a:hover { color: var(--c1); border-color: var(--c1); }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--c1), var(--c3), var(--c2)); box-shadow: var(--glow); }
+  .t-item { position: relative; padding: 24px 26px; margin-bottom: 22px; }
+  .t-item::before { content: ""; position: absolute; left: -33px; top: 30px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--c1); box-shadow: var(--glow); }
+  .t-item .when { font-family: var(--font-mono); font-size: .78rem; color: var(--c1); }
+  .t-item h3 { font-family: var(--font-display); font-size: 1.05rem; margin: 4px 0; }
+  .t-item .org { color: var(--c2); font-size: .9rem; margin-bottom: 8px; }
+  .t-item p { color: var(--muted); font-size: .93rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; }
+  .contact-info { padding: 32px; }
+  .contact-info p { color: var(--muted); margin-bottom: 24px; }
+  .c-line { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); font-size: .95rem; }
+  .c-line i { font-style: normal; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: rgba(0,240,255,.08); color: var(--c1); }
+  .socials { display: flex; gap: 10px; margin-top: 20px; }
+  .socials a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--border); font-family: var(--font-mono); font-size: .8rem; transition: .25s; }
+  .socials a:hover { color: var(--bg); background: var(--c1); box-shadow: var(--glow); transform: translateY(-3px); }
+  form { padding: 32px; display: grid; gap: 16px; }
+  .field { position: relative; }
+  .field input, .field textarea { width: 100%; padding: 16px; border-radius: 12px; background: rgba(5,6,15,.6); border: 1px solid var(--border);
+    color: var(--text); font: inherit; outline: none; transition: border-color .25s, box-shadow .25s; resize: vertical; cursor: none; }
+  .field label { position: absolute; left: 14px; top: 16px; color: var(--muted); font-size: .9rem; pointer-events: none; transition: .2s; background: transparent; padding: 0 4px; }
+  .field input:focus, .field textarea:focus { border-color: var(--c1); box-shadow: var(--glow); }
+  .field input:focus + label, .field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { top: -9px; font-size: .72rem; color: var(--c1); background: var(--bg-2); border-radius: 4px; }
+  .form-note { font-family: var(--font-mono); font-size: .8rem; color: #2bff88; min-height: 1.2em; }
+
+  footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: .82rem; font-family: var(--font-mono); border-top: 1px solid var(--border); }
+  footer span { color: var(--c1); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal { opacity: 0; transform: translateY(40px) rotateX(-12deg); transform-origin: top; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .avatar-wrap { max-width: 320px; margin: 0 auto; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
-
-<body class="index-page">
-
-  <header id="header" class="header d-flex flex-column justify-content-center">
-
-    <i class="header-toggle d-xl-none bi bi-list"></i>
-
-    <nav id="navmenu" class="navmenu">
-      <ul>
-        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Home</span></a></li>
-        <li><a href="#about"><i class="bi bi-person navicon"></i><span>About</span></a></li>
-        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Resume</span></a></li>
-        <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Portfolio</span></a></li>
-        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Services</span></a></li>
-        <li><a href="#contact"><i class="bi bi-envelope navicon"></i><span>Contact</span></a></li>
-      </ul>
-    </nav>
-
-  </header>
-
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section light-background">
-
-      <img src="img/hero-bg.jpg" alt="">
-
-      <div class="container" data-aos="zoom-out">
-        <div class="row justify-content-center">
-          <div class="col-lg-9">
-            <h2>Muhammad Emir Ekhsan</h2>
-            <p>I'm <span class="typed" data-typed-items="Designer, Developer, Freelancer, Photographer">Software Developer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
-            <div class="social-links">
-              <a href="#"><i class="bi bi-twitter-x"></i></a>
-              <a href="#"><i class="bi bi-facebook"></i></a>
-              <a href="#"><i class="bi bi-instagram"></i></a>
-              <a href="#"><i class="bi bi-linkedin"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="img/profile-img.jpg" class="img-fluid" alt="">
-          </div>
-          <div class="col-lg-8 content">
-            <h2>UI/UX Designer &amp; Web Developer.</h2>
-            <p class="fst-italic py-3">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-              magna aliqua.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>1 May 1995</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.example.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+123 456 7890</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>New York, USA</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>30</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Master</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>email@example.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="py-3">
-              Officiis eligendi itaque labore et dolorum mollitia officiis optio vero. Quisquam sunt adipisci omnis et ut. Nulla accusantium dolor incidunt officia tempore. Et eius omnis.
-              Cupiditate ut dicta maxime officiis quidem quia. Sed et consectetur qui quia repellendus itaque neque.
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="bi bi-emoji-smile"></i>
-            <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="232" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Happy Clients</p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="bi bi-journal-richtext"></i>
-            <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="521" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Projects</p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="bi bi-headset"></i>
-            <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="1463" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Hours Of Support</p>
-            </div>
-          </div><!-- End Stats Item -->
-
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="bi bi-people"></i>
-            <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="15" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Hard Workers</p>
-            </div>
-          </div><!-- End Stats Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Stats Section -->
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row skills-content skills-animation">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CSS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>JavaScript</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>PHP</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>WordPress/CMS</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Photoshop</span> <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Skills Section -->
-
-    <!-- Resume Section -->
-    <section id="resume" class="resume section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Resume</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row">
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Sumary</h3>
-
-            <div class="resume-item pb-0">
-              <h4>Brandon Johnson</h4>
-              <p><em>Innovative and deadline-driven Graphic Designer with 3+ years of experience designing and developing user-centered digital/print marketing material from initial concept to final, polished deliverable.</em></p>
-              <ul>
-                <li>Portland par 127,Orlando, FL</li>
-                <li>(123) 456-7891</li>
-                <li>alice.barkley@example.com</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <h3 class="resume-title">Education</h3>
-            <div class="resume-item">
-              <h4>Master of Fine Arts &amp; Graphic Design</h4>
-              <h5>2015 - 2016</h5>
-              <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-              <p>Qui deserunt veniam. Et sed aliquam labore tempore sed quisquam iusto autem sit. Ea vero voluptatum qui ut dignissimos deleniti nerada porti sand markend</p>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Bachelor of Fine Arts &amp; Graphic Design</h4>
-              <h5>2010 - 2014</h5>
-              <p><em>Rochester Institute of Technology, Rochester, NY</em></p>
-              <p>Quia nobis sequi est occaecati aut. Repudiandae et iusto quae reiciendis et quis Eius vel ratione eius unde vitae rerum voluptates asperiores voluptatem Earum molestiae consequatur neque etlon sader mart dila</p>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="resume-title">Professional Experience</h3>
-            <div class="resume-item">
-              <h4>Senior graphic design specialist</h4>
-              <h5>2019 - Present</h5>
-              <p><em>Experion, New York, NY </em></p>
-              <ul>
-                <li>Lead in the design, development, and implementation of the graphic, layout, and production communication materials</li>
-                <li>Delegate tasks to the 7 members of the design team and provide counsel on all aspects of the project. </li>
-                <li>Supervise the assessment of all graphic materials in order to ensure quality and accuracy of the design</li>
-                <li>Oversee the efficient use of production project budgets ranging from $2,000 - $25,000</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-            <div class="resume-item">
-              <h4>Graphic design specialist</h4>
-              <h5>2017 - 2018</h5>
-              <p><em>Stepping Stone Advertising, New York, NY</em></p>
-              <ul>
-                <li>Developed numerous marketing programs (logos, brochures,infographics, presentations, and advertisements).</li>
-                <li>Managed up to 5 projects or tasks at a given time while under pressure</li>
-                <li>Recommended and consulted with clients on the most appropriate graphic design</li>
-                <li>Created 4+ design presentations and proposals a month for clients and account managers</li>
-              </ul>
-            </div><!-- Edn Resume Item -->
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Resume Section -->
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-app">App</li>
-            <li data-filter=".filter-product">Card</li>
-            <li data-filter=".filter-branding">Web</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-1.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-1.jpg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-2.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-2.jpg" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-3.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 1</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-3.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-4.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 2</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-4.jpg" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-5.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 2</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-5.jpg" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-6.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 2</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-6.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>App 3</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-7.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-8.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Product 3</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-8.jpg" title="Product 3" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-              <img src="assets/img/masonry-portfolio/masonry-portfolio-9.jpg" class="img-fluid" alt="">
-              <div class="portfolio-info">
-                <h4>Branding 3</h4>
-                <p>Lorem ipsum, dolor sit</p>
-                <a href="assets/img/masonry-portfolio/masonry-portfolio-9.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Portfolio Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-item item-cyan position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,521.0016835830174C376.1290562159157,517.8887921683347,466.0731472004068,529.7835943286574,510.70327084640275,468.03025145048787C554.3714126377745,407.6079735673963,508.03601936045806,328.9844924480964,491.2728898941984,256.3432110539036C474.5976632858925,184.082847569629,479.9380746630129,96.60480741107993,416.23090153303,58.64404602377083C348.86323505073057,18.502131276798302,261.93793281208167,40.57373210992963,193.5410806939664,78.93577620505333C130.42746243093433,114.334589627462,98.30271207620316,179.96522072025542,76.75703585869454,249.04625023123273C51.97151888228291,328.5150500222984,13.704378332031375,421.85034740162234,66.52175969318436,486.19268352777647C119.04800174914682,550.1803526380478,217.28368757567262,524.383925680826,300,521.0016835830174"></path>
-                </svg>
-                <i class="bi bi-activity"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Nesciunt Mete</h3>
-              </a>
-              <p>Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure perferendis tempore et consequatur.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-item item-orange position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,582.0697525312426C382.5290701553225,586.8405444964366,449.9789794690241,525.3245884688669,502.5850820975895,461.55621195738473C556.606425686781,396.0723002908107,615.8543463187945,314.28637112970534,586.6730223649479,234.56875336149918C558.9533121215079,158.8439757836574,454.9685369536778,164.00468322053177,381.49747125262974,130.76875717737553C312.15926192815925,99.40240125094834,248.97055460311594,18.661163978235184,179.8680185752513,50.54337015887873C110.5421016452524,82.52863877960104,119.82277516462835,180.83849132639028,109.12597500060166,256.43424936330496C100.08760227029461,320.3096726198365,92.17705696193138,384.0621239912766,124.79988738764834,439.7174275375508C164.83382741302287,508.01625554203684,220.96474134820875,577.5009287672846,300,582.0697525312426"></path>
-                </svg>
-                <i class="bi bi-broadcast"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Eosle Commodi</h3>
-              </a>
-              <p>Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic non ut nesciunt dolorem.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-item item-teal position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,541.5067337569781C382.14930387511276,545.0595476570109,479.8736841581634,548.3450877840088,526.4010558755058,480.5488172755941C571.5218469581645,414.80211281144784,517.5187510058486,332.0715597781072,496.52539010469104,255.14436215662573C477.37192572678356,184.95920475031193,473.57363656557914,105.61284051026155,413.0603344069578,65.22779650032875C343.27470386102294,18.654635553484475,251.2091493199835,5.337323636656869,175.0934190732945,40.62881213300186C97.87086631185822,76.43348514350839,51.98124368387456,156.15599469081315,36.44837278890362,239.84606092416172C21.716077023791087,319.22268207091537,43.775223500013084,401.1760424656574,96.891909868211,461.97329694683043C147.22146801428983,519.5804099606455,223.5754009179313,538.201503339737,300,541.5067337569781"></path>
-                </svg>
-                <i class="bi bi-easel"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Ledo Markt</h3>
-              </a>
-              <p>Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas adipisci eos earum corrupti.</p>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-item item-red position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,503.46388370962813C374.79870501325706,506.71871716319447,464.8034551963731,527.1746412648533,510.4981551193396,467.86667711651364C555.9287308511215,408.9015244558933,512.6030010748507,327.5744911775523,490.211057578863,256.5855673507754C471.097692560561,195.9906835881958,447.69079081568157,138.11976852964426,395.19560036434837,102.3242989838813C329.3053358748298,57.3949838291264,248.02791733380457,8.279543830951368,175.87071277845988,42.242879143198664C103.41431057327972,76.34704239035025,93.79494320519305,170.9812938413882,81.28167332365135,250.07896920659033C70.17666984294237,320.27484674793965,64.84698225790005,396.69656628748305,111.28512138212992,450.4950937839243C156.20124167950087,502.5303643271138,231.32542653798444,500.4755392045468,300,503.46388370962813"></path>
-                </svg>
-                <i class="bi bi-bounding-box-circles"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Asperiores Commodit</h3>
-              </a>
-              <p>Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit provident adipisci neque.</p>
-              <a href="#" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
-            <div class="service-item item-indigo position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,532.3542879108572C369.38199826031484,532.3153073249985,429.10787420159085,491.63046689027357,474.5244479745417,439.17860296908856C522.8885846962883,383.3225815378663,569.1668002868075,314.3205725914397,550.7432151929288,242.7694973846089C532.6665558377875,172.5657663291529,456.2379748765914,142.6223662098291,390.3689995646985,112.34683881706744C326.66090330228417,83.06452184765237,258.84405631176094,53.51806209861945,193.32584062364296,78.48882559362697C121.61183558270385,105.82097193414197,62.805066853699245,167.19869350419734,48.57481801355237,242.6138429142374C34.843463184063346,315.3850353017275,76.69343916112496,383.4422959591041,125.22947124332185,439.3748458443577C170.7312796277747,491.8107796887764,230.57421082200815,532.3932930995766,300,532.3542879108572"></path>
-                </svg>
-                <i class="bi bi-calendar4-week icon"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Velit Doloremque</h3>
-              </a>
-              <p>Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed animi at autem alias eius labore.</p>
-              <a href="#" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
-            <div class="service-item item-pink position-relative">
-              <div class="icon">
-                <svg width="100" height="100" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-                  <path stroke="none" stroke-width="0" fill="#f5f5f5" d="M300,566.797414625762C385.7384707136149,576.1784315230908,478.7894351017131,552.8928747891023,531.9192734346935,484.94944893311C584.6109503024035,417.5663521118492,582.489472248146,322.67544863468447,553.9536738515405,242.03673114598146C529.1557734026468,171.96086150256528,465.24506316201064,127.66468636344209,395.9583748389544,100.7403814666027C334.2173773831606,76.7482773500951,269.4350130405921,84.62216499799875,207.1952322260088,107.2889140133804C132.92018162631612,134.33871894543012,41.79353780512637,160.00259165414826,22.644507872594943,236.69541883565114C3.319112789854554,314.0945973066697,72.72355303640163,379.243833228382,124.04198916343866,440.3218312028393C172.9286146004772,498.5055451809895,224.45579914871206,558.5317968840102,300,566.797414625762"></path>
-                </svg>
-                <i class="bi bi-chat-square-text"></i>
-              </div>
-              <a href="#" class="stretched-link">
-                <h3>Dolori Architecto</h3>
-              </a>
-              <p>Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure. Corrupti recusandae ducimus enim.</p>
-              <a href="#" class="stretched-link"></a>
-            </div>
-          </div><!-- End Service Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="swiper init-swiper">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": "auto",
-              "pagination": {
-                "el": ".swiper-pagination",
-                "type": "bullets",
-                "clickable": true
-              }
-            }
-          </script>
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="row gy-4 justify-content-center">
-                  <div class="col-lg-6">
-                    <div class="testimonial-content">
-                      <p>
-                        <i class="bi bi-quote quote-icon-left"></i>
-                        <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
-                        <i class="bi bi-quote quote-icon-right"></i>
-                      </p>
-                      <h3>Saul Goodman</h3>
-                      <h4>Ceo &amp; Founder</h4>
-                      <div class="stars">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-2 text-center">
-                    <img src="assets/img/testimonials/testimonials-1.jpg" class="img-fluid testimonial-img" alt="">
-                  </div>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="row gy-4 justify-content-center">
-                  <div class="col-lg-6">
-                    <div class="testimonial-content">
-                      <p>
-                        <i class="bi bi-quote quote-icon-left"></i>
-                        <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
-                        <i class="bi bi-quote quote-icon-right"></i>
-                      </p>
-                      <h3>Sara Wilsson</h3>
-                      <h4>Designer</h4>
-                      <div class="stars">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-2 text-center">
-                    <img src="assets/img/testimonials/testimonials-2.jpg" class="img-fluid testimonial-img" alt="">
-                  </div>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="row gy-4 justify-content-center">
-                  <div class="col-lg-6">
-                    <div class="testimonial-content">
-                      <p>
-                        <i class="bi bi-quote quote-icon-left"></i>
-                        <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
-                        <i class="bi bi-quote quote-icon-right"></i>
-                      </p>
-                      <h3>Jena Karlis</h3>
-                      <h4>Store Owner</h4>
-                      <div class="stars">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-2 text-center">
-                    <img src="assets/img/testimonials/testimonials-3.jpg" class="img-fluid testimonial-img" alt="">
-                  </div>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-            <div class="swiper-slide">
-              <div class="testimonial-item">
-                <div class="row gy-4 justify-content-center">
-                  <div class="col-lg-6">
-                    <div class="testimonial-content">
-                      <p>
-                        <i class="bi bi-quote quote-icon-left"></i>
-                        <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
-                        <i class="bi bi-quote quote-icon-right"></i>
-                      </p>
-                      <h3>John Larson</h3>
-                      <h4>Entrepreneur</h4>
-                      <div class="stars">
-                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-2 text-center">
-                    <img src="assets/img/testimonials/testimonials-4.jpg" class="img-fluid testimonial-img" alt="">
-                  </div>
-                </div>
-              </div>
-            </div><!-- End testimonial item -->
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade" data-aos-delay="100">
-
-        <div class="row gy-4">
-
-          <div class="col-lg-4">
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
-              <i class="bi bi-geo-alt flex-shrink-0"></i>
-              <div>
-                <h3>Address</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
-              </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
-              <i class="bi bi-telephone flex-shrink-0"></i>
-              <div>
-                <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
-              </div>
-            </div><!-- End Info Item -->
-
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
-              <i class="bi bi-envelope flex-shrink-0"></i>
-              <div>
-                <h3>Email Us</h3>
-                <p>info@example.com</p>
-              </div>
-            </div><!-- End Info Item -->
-
-          </div>
-
-          <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-              <div class="row gy-4">
-
-                <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                </div>
-
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Contact Form -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Contact Section -->
-
-  </main>
-
-  <footer id="footer" class="footer position-relative light-background">
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-inner">INITIALIZING<span id="loadPct"> 0%</span><div class="loader-bar"><span id="loadBar"></span></div></div>
+</div>
+
+<!-- Ambient layers -->
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- Nav -->
+<header>
+  <a href="#home" class="logo">EMIR<span>.</span>DEV</a>
+  <nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <ul id="navList">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section id="home">
     <div class="container">
-      <h3 class="sitename">Brandon Johnson</h3>
-      <p>Et aut eum quis fuga eos sunt ipsa nihil. Labore corporis magni eligendi fuga maxime saepe commodi placeat.</p>
-      <div class="social-links d-flex justify-content-center">
-        <a href=""><i class="bi bi-twitter-x"></i></a>
-        <a href=""><i class="bi bi-facebook"></i></a>
-        <a href=""><i class="bi bi-instagram"></i></a>
-        <a href=""><i class="bi bi-skype"></i></a>
-        <a href=""><i class="bi bi-linkedin"></i></a>
-      </div>
-      <div class="container">
-        <div class="copyright">
-          <span>Copyright</span> <strong class="px-1 sitename">emirekhsan</strong> <span>All Rights Reserved</span>
-        </div>
-        <div class="credits">
-          <!-- All the links in the footer should remain intact. -->
-          <!-- You can delete the links only if you've purchased the pro version. -->
-          <!-- Licensing information: https://bootstrapmade.com/license/ -->
-          <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-          Designed by <a href="">BootstrapMade</a>
+      <div class="hero">
+        <span class="status"><i></i> Available for new projects</span>
+        <h1>Hi, I'm<br /><span class="glitch" data-text="EMIR EKHSAN">EMIR EKHSAN</span></h1>
+        <div class="role">&gt; <b id="typed"></b><span class="caret"></span></div>
+        <p class="lead">I design and build fast, reliable software — from data-heavy internal systems to polished web and mobile apps. Replace this line with your own one-sentence pitch.</p>
+        <div class="btns">
+          <a href="#projects" class="btn">View Work →</a>
+          <a href="#contact" class="btn alt">Get in Touch</a>
         </div>
       </div>
     </div>
-  </footer>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-tag reveal">// 01 — About</div>
+      <h2 class="section-title reveal">Building the <span class="grad">future</span>, one commit at a time.</h2>
+      <div class="about-grid">
+        <div class="panel tilt avatar-wrap reveal">
+          <div class="avatar pop"><span class="initials">EE</span></div>
+          <div class="glare"></div>
+        </div>
+        <div class="about-text reveal">
+          <p>I'm a software developer focused on turning messy, real-world processes into clean, usable systems. I enjoy working across the stack — backend logic, databases, APIs and the interfaces people actually touch.</p>
+          <p>Tell your story here: where you started, what drives you, the kind of problems you love solving, and what you're exploring next.</p>
+          <div class="stats">
+            <div class="panel tilt stat"><div class="num pop" data-count="8">0</div><div class="lbl">Years</div><div class="glare"></div></div>
+            <div class="panel tilt stat"><div class="num pop" data-count="40">0</div><div class="lbl">Projects</div><div class="glare"></div></div>
+            <div class="panel tilt stat"><div class="num pop" data-count="15">0</div><div class="lbl">Clients</div><div class="glare"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-tag reveal">// 02 — Skills</div>
+      <h2 class="section-title reveal">Tech <span class="grad">arsenal</span></h2>
+      <div class="skills-grid">
+        <div class="panel tilt skill-card reveal">
+          <div class="icon pop">⚡</div>
+          <h3>Frontend</h3>
+          <div class="bar"><div class="row"><span>JavaScript</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+          <div class="bar"><div class="row"><span>React</span><span>80%</span></div><div class="track"><div class="fill" data-w="80"></div></div></div>
+          <div class="bar"><div class="row"><span>HTML / CSS</span><span>92%</span></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+          <div class="glare"></div>
+        </div>
+        <div class="panel tilt skill-card reveal">
+          <div class="icon pop">🧠</div>
+          <h3>Backend</h3>
+          <div class="bar"><div class="row"><span>PHP / Laravel</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+          <div class="bar"><div class="row"><span>Node.js</span><span>78%</span></div><div class="track"><div class="fill" data-w="78"></div></div></div>
+          <div class="bar"><div class="row"><span>Python</span><span>70%</span></div><div class="track"><div class="fill" data-w="70"></div></div></div>
+          <div class="glare"></div>
+        </div>
+        <div class="panel tilt skill-card reveal">
+          <div class="icon pop">🗄️</div>
+          <h3>Data &amp; Cloud</h3>
+          <div class="bar"><div class="row"><span>SQL</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+          <div class="bar"><div class="row"><span>Power BI</span><span>82%</span></div><div class="track"><div class="fill" data-w="82"></div></div></div>
+          <div class="bar"><div class="row"><span>Azure</span><span>65%</span></div><div class="track"><div class="fill" data-w="65"></div></div></div>
+          <div class="glare"></div>
+        </div>
+      </div>
+      <div class="chips reveal">
+        <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">REST APIs</span><span class="chip">Livewire</span>
+        <span class="chip">React Native</span><span class="chip">Three.js</span><span class="chip">Bash</span><span class="chip">CI/CD</span>
+      </div>
+    </div>
+  </section>
 
-  <!-- Vendor JS Files -->
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="vendor/php-email-form/validate.js"></script>
-  <script src="vendor/aos/aos.js"></script>
-  <script src="vendor/typed.js/typed.umd.js"></script>
-  <script src="vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script src="vendor/swiper/swiper-bundle.min.js"></script>
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-tag reveal">// 03 — Projects</div>
+      <h2 class="section-title reveal">Selected <span class="grad">work</span></h2>
+      <div class="filters reveal" id="filters">
+        <button class="active" data-f="all">All</button>
+        <button data-f="web">Web</button>
+        <button data-f="mobile">Mobile</button>
+        <button data-f="data">Data</button>
+      </div>
+      <div class="slider reveal" id="slider" tabindex="0" aria-roledescription="carousel" aria-label="Selected projects">
+        <button class="nav-arrow prev" id="prevBtn" aria-label="Previous project">‹</button>
+        <div class="slider-stage" id="stage">
+        <div class="slide" data-cat="web"><article class="panel tilt project">
+          <div class="thumb t1"><div class="shape"></div></div>
+          <div class="project-body">
+            <span class="cat">Web App</span>
+            <h3>Operations Platform</h3>
+            <p>End-to-end system for scheduling field work, tracking jobs and generating reports automatically.</p>
+            <div class="tags"><span>Laravel</span><span>Livewire</span><span>MySQL</span></div>
+            <div class="links"><a href="#">Live ↗</a><a href="#">Code ↗</a></div>
+          </div>
+          <div class="glare"></div>
+        </article><div class="slide-reflect"></div></div>
+        <div class="slide" data-cat="mobile"><article class="panel tilt project">
+          <div class="thumb t2"><div class="shape"></div></div>
+          <div class="project-body">
+            <span class="cat">Mobile</span>
+            <h3>Field Companion App</h3>
+            <p>Offline-first mobile app with device integration, photo capture and sync when back online.</p>
+            <div class="tags"><span>React Native</span><span>SQLite</span></div>
+            <div class="links"><a href="#">Demo ↗</a><a href="#">Code ↗</a></div>
+          </div>
+          <div class="glare"></div>
+        </article><div class="slide-reflect"></div></div>
+        <div class="slide" data-cat="data"><article class="panel tilt project">
+          <div class="thumb t3"><div class="shape"></div></div>
+          <div class="project-body">
+            <span class="cat">Data</span>
+            <h3>Analytics Dashboard</h3>
+            <p>Live KPI dashboard fed by automated SQL pipelines, replacing hours of manual spreadsheet work.</p>
+            <div class="tags"><span>Power BI</span><span>SQL</span><span>Power Automate</span></div>
+            <div class="links"><a href="#">Case study ↗</a></div>
+          </div>
+          <div class="glare"></div>
+        </article><div class="slide-reflect"></div></div>
+        <div class="slide" data-cat="web"><article class="panel tilt project">
+          <div class="thumb t4"><div class="shape"></div></div>
+          <div class="project-body">
+            <span class="cat">Web App</span>
+            <h3>Asset Tracker</h3>
+            <p>Equipment calibration and maintenance tracker with reminders, history and audit-ready exports.</p>
+            <div class="tags"><span>PHP</span><span>jQuery</span><span>Charts</span></div>
+            <div class="links"><a href="#">Live ↗</a><a href="#">Code ↗</a></div>
+          </div>
+          <div class="glare"></div>
+        </article><div class="slide-reflect"></div></div>
+        </div>
+        <button class="nav-arrow next" id="nextBtn" aria-label="Next project">›</button>
+      </div>
+      <div class="slider-ui reveal">
+        <div class="counter" id="counter"><b>01</b> / 04</div>
+        <div class="dots" id="dots"></div>
+        <div class="progress"><span id="progress"></span></div>
+      </div>
+    </div>
+  </section>
 
-  <!-- Main JS File -->
-  <script src="js/main.js"></script>
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-tag reveal">// 04 — Experience</div>
+      <h2 class="section-title reveal">Career <span class="grad">timeline</span></h2>
+      <div class="timeline">
+        <div class="panel tilt t-item reveal">
+          <div class="when">2023 — PRESENT</div>
+          <h3>Senior Software Developer</h3>
+          <div class="org">Company Name</div>
+          <p>Lead development of internal platforms used across multiple sites. Describe your impact with numbers where possible.</p>
+          <div class="glare"></div>
+        </div>
+        <div class="panel tilt t-item reveal">
+          <div class="when">2020 — 2023</div>
+          <h3>Analyst Programmer</h3>
+          <div class="org">Company Name</div>
+          <p>Built and maintained core business systems, reports and integrations.</p>
+          <div class="glare"></div>
+        </div>
+        <div class="panel tilt t-item reveal">
+          <div class="when">2017 — 2020</div>
+          <h3>Frontend Developer</h3>
+          <div class="org">Company Name</div>
+          <p>Shipped responsive web interfaces and design systems for client products.</p>
+          <div class="glare"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-tag reveal">// 05 — Contact</div>
+      <h2 class="section-title reveal">Let's build <span class="grad">something</span>.</h2>
+      <div class="contact-grid">
+        <div class="panel tilt contact-info reveal">
+          <p>Have a project, role or idea in mind? My inbox is open — I usually reply within a day.</p>
+          <div class="c-line"><i>@</i> hello@yourdomain.com</div>
+          <div class="c-line"><i>☎</i> +00 000 000 000</div>
+          <div class="c-line"><i>⌖</i> Your City, Country</div>
+          <div class="socials">
+            <a href="#" aria-label="GitHub">GH</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+            <a href="#" aria-label="X">X</a>
+            <a href="#" aria-label="Dribbble">Dr</a>
+          </div>
+          <div class="glare"></div>
+        </div>
+        <form class="panel reveal" id="contactForm">
+          <div class="field"><input id="n" type="text" placeholder=" " required /><label for="n">Your name</label></div>
+          <div class="field"><input id="e" type="email" placeholder=" " required /><label for="e">Email address</label></div>
+          <div class="field"><textarea id="m" rows="5" placeholder=" " required></textarea><label for="m">Message</label></div>
+          <button class="btn" type="submit">Transmit ➜</button>
+          <div class="form-note" id="formNote"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Emir Ekhsan · Built with <span>Three.js</span> &amp; caffeine</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- Loader ---------------- */
+  const loader = document.getElementById("loader"), bar = document.getElementById("loadBar"), pct = document.getElementById("loadPct");
+  let p = 0;
+  const li = setInterval(() => {
+    p = Math.min(100, p + Math.random() * 18 + 6);
+    bar.style.width = p + "%"; pct.textContent = " " + Math.floor(p) + "%";
+    if (p >= 100) { clearInterval(li); setTimeout(() => loader.classList.add("done"), 250); }
+  }, 90);
+
+  /* ---------------- Cursor ---------------- */
+  const cur = document.getElementById("cursor"), dot = document.getElementById("cursorDot");
+  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; dot.style.left = mx + "px"; dot.style.top = my + "px"; });
+  (function follow() { cx += (mx - cx) * 0.18; cy += (my - cy) * 0.18; cur.style.left = cx + "px"; cur.style.top = cy + "px"; requestAnimationFrame(follow); })();
+  document.querySelectorAll("a, button, .tilt, input, textarea").forEach(el => {
+    el.addEventListener("mouseenter", () => cur.classList.add("hover"));
+    el.addEventListener("mouseleave", () => cur.classList.remove("hover"));
+  });
+
+  /* ---------------- Mobile menu ---------------- */
+  const navList = document.getElementById("navList");
+  document.getElementById("menuBtn").addEventListener("click", () => navList.classList.toggle("open"));
+  navList.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navList.classList.remove("open")));
+
+  /* ---------------- Typing effect ---------------- */
+  const roles = ["Senior Software Developer", "Full-Stack Engineer", "Data & Automation Builder", "Problem Solver"];
+  const typed = document.getElementById("typed");
+  let ri = 0, ci = 0, del = false;
+  (function type() {
+    const word = roles[ri];
+    typed.textContent = word.slice(0, ci);
+    if (!del && ci < word.length) ci++;
+    else if (del && ci > 0) ci--;
+    else { del = !del; if (!del) ri = (ri + 1) % roles.length; }
+    setTimeout(type, del ? 45 : (ci === word.length ? 1600 : 85));
+  })();
+
+  /* ---------------- 3D tilt cards ---------------- */
+  document.querySelectorAll(".tilt").forEach(card => {
+    const max = 10;
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * max}deg) rotateY(${(x - 0.5) * max}deg) scale(1.02)`;
+      card.style.setProperty("--gx", x * 100 + "%"); card.style.setProperty("--gy", y * 100 + "%");
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+
+  /* ---------------- Scroll reveal + counters + skill bars ---------------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add("in");
+      el.querySelectorAll(".fill").forEach(f => f.style.width = f.dataset.w + "%");
+      el.querySelectorAll("[data-count]").forEach(n => {
+        const end = +n.dataset.count, t0 = performance.now(), dur = 1400;
+        (function tick(t) { const k = Math.min(1, (t - t0) / dur); n.textContent = Math.floor(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? "+" : ""); if (k < 1) requestAnimationFrame(tick); })(t0);
+      });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 0.08 + "s"; io.observe(el); });
+
+  /* ---------------- Active nav link ---------------- */
+  const links = [...document.querySelectorAll("nav a")];
+  const secIO = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+  }), { threshold: 0.5 });
+  document.querySelectorAll("section").forEach(s => secIO.observe(s));
+
+  /* ---------------- 3D project slider ---------------- */
+  const stage = document.getElementById("stage"), slider = document.getElementById("slider");
+  const allSlides = [...stage.querySelectorAll(".slide")];
+  const dotsEl = document.getElementById("dots"), counter = document.getElementById("counter"), prog = document.getElementById("progress");
+  const AUTOPLAY = 5000;              // ms per slide; set 0 to disable
+  let visible = allSlides.slice(), current = 0, paused = false, elapsed = 0, last = performance.now();
+
+  function layoutSlides() {
+    const n = visible.length, mobile = innerWidth < 700;
+    visible.forEach((sl, i) => {
+      let off = i - current;
+      if (n > 2) { if (off > n / 2) off -= n; if (off < -n / 2) off += n; }   // circular
+      const a = Math.abs(off);
+      const x = off * (mobile ? 88 : 68), z = -a * 240, ry = -off * (mobile ? 18 : 32), sc = 1 - Math.min(a, 2) * 0.08;
+      sl.style.transform = `translateX(calc(-50% + ${x}%)) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
+      sl.style.opacity = a > 2 ? 0 : 1 - a * 0.3;
+      sl.style.filter = a ? `brightness(${1 - a * 0.25}) blur(${a > 1 ? 1.5 : 0}px)` : "none";
+      sl.style.zIndex = 20 - Math.round(a * 2);
+      sl.style.pointerEvents = a > 2 ? "none" : "auto";
+      sl.classList.toggle("active", off === 0);
+      sl.setAttribute("aria-hidden", off !== 0);
+    });
+    [...dotsEl.children].forEach((d, i) => d.classList.toggle("active", i === current));
+    counter.innerHTML = `<b>${String(current + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}`;
+    const h = Math.max(...visible.map(s => s.offsetHeight), 300);
+    stage.style.height = h + 60 + "px";
+    elapsed = 0;
+  }
+  function buildDots() {
+    dotsEl.innerHTML = "";
+    visible.forEach((_, i) => {
+      const d = document.createElement("button");
+      d.setAttribute("aria-label", "Go to project " + (i + 1));
+      d.addEventListener("click", () => goTo(i));
+      dotsEl.appendChild(d);
+    });
+  }
+  function goTo(i) { const n = visible.length; if (!n) return; current = (i + n) % n; layoutSlides(); }
+  const next = () => goTo(current + 1), prev = () => goTo(current - 1);
+  document.getElementById("nextBtn").addEventListener("click", next);
+  document.getElementById("prevBtn").addEventListener("click", prev);
+
+  // click a side card to bring it to the front
+  allSlides.forEach(sl => sl.addEventListener("click", e => {
+    if (!sl.classList.contains("active")) { e.preventDefault(); goTo(visible.indexOf(sl)); }
+  }));
+
+  // keyboard
+  slider.addEventListener("keydown", e => { if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); });
+
+  // drag / swipe
+  let dragX = null;
+  stage.addEventListener("pointerdown", e => { dragX = e.clientX; paused = true; });
+  addEventListener("pointerup", e => {
+    if (dragX === null) return;
+    const dx = e.clientX - dragX; dragX = null; paused = slider.matches(":hover");
+    if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+  });
+
+  // autoplay with progress bar, paused on hover
+  slider.addEventListener("mouseenter", () => paused = true);
+  slider.addEventListener("mouseleave", () => paused = false);
+  (function auto(t) {
+    const dt = t - last; last = t;
+    if (AUTOPLAY && !reduceMotion && !paused && !document.hidden) {
+      elapsed += dt;
+      if (elapsed >= AUTOPLAY) next();
+    }
+    prog.style.width = AUTOPLAY ? Math.min(100, elapsed / AUTOPLAY * 100) + "%" : "0";
+    requestAnimationFrame(auto);
+  })(last);
+
+  addEventListener("resize", layoutSlides);
+  addEventListener("load", layoutSlides);
+  buildDots(); layoutSlides();
+
+  /* ---------------- Project filters ---------------- */
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("active", x === b));
+    allSlides.forEach(sl => sl.classList.toggle("is-hidden", b.dataset.f !== "all" && sl.dataset.cat !== b.dataset.f));
+    visible = allSlides.filter(sl => !sl.classList.contains("is-hidden"));
+    current = 0; buildDots(); layoutSlides();
+  });
+
+  /* ---------------- Contact form (demo) ---------------- */
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    // Hook this up to your backend, Formspree, EmailJS, etc.
+    document.getElementById("formNote").textContent = "> Message transmitted. Thanks — I'll reply soon.";
+    e.target.reset();
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ================================================================
+     THREE.JS SCENE — morphing core, orbit rings, particle galaxy
+     ================================================================ */
+  if (typeof THREE === "undefined") return; // graceful fallback: CSS grid still shows
+
+  const canvas = document.getElementById("bg3d");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05060f, 0.035);
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(0, 0, 9);
+
+  const C1 = new THREE.Color(0x00f0ff), C2 = new THREE.Color(0xff2bd6), C3 = new THREE.Color(0x7b5cff);
+
+  // Core group (sits to the right of the hero text on desktop)
+  const core = new THREE.Group();
+  scene.add(core);
+
+  // Morphing icosahedron (vertices displaced every frame)
+  const icoGeo = new THREE.IcosahedronGeometry(2, 4);
+  const basePos = icoGeo.attributes.position.array.slice();
+  const ico = new THREE.Mesh(icoGeo, new THREE.MeshBasicMaterial({ color: C1, wireframe: true, transparent: true, opacity: 0.35 }));
+  core.add(ico);
+
+  // Inner glowing points
+  const inner = new THREE.Points(new THREE.IcosahedronGeometry(1.3, 3),
+    new THREE.PointsMaterial({ color: C2, size: 0.05, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending }));
+  core.add(inner);
+
+  // Orbit rings
+  const rings = [];
+  [[2.9, C1, 0.6], [3.4, C3, 0.45], [3.9, C2, 0.3]].forEach(([r, col, op], i) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.012, 8, 160),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op }));
+    ring.rotation.x = Math.PI / 2 + (i - 1) * 0.5;
+    ring.rotation.y = i * 0.6;
+    // small satellite on each ring
+    const sat = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), new THREE.MeshBasicMaterial({ color: col }));
+    sat.position.x = r; ring.add(sat);
+    core.add(ring); rings.push(ring);
+  });
+
+  // Particle galaxy
+  const N = innerWidth < 700 ? 1400 : 3000;
+  const pGeo = new THREE.BufferGeometry();
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const r = 6 + Math.random() * 40, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = (r * Math.cos(ph)) * 0.6;
+    pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th) - 10;
+    const c = [C1, C2, C3][i % 3]; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const stars = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.07, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(stars);
+
+  // Floating debris shapes
+  const debris = [];
+  const shapes = [new THREE.TetrahedronGeometry(0.35), new THREE.OctahedronGeometry(0.3), new THREE.BoxGeometry(0.4, 0.4, 0.4), new THREE.TorusGeometry(0.25, 0.07, 8, 24)];
+  for (let i = 0; i < 18; i++) {
+    const m = new THREE.Mesh(shapes[i % shapes.length], new THREE.MeshBasicMaterial({ color: [C1, C2, C3][i % 3], wireframe: true, transparent: true, opacity: 0.6 }));
+    m.position.set((Math.random() - 0.5) * 26, (Math.random() - 0.5) * 30 - 8, (Math.random() - 0.5) * 10 - 4);
+    m.userData = { s: Math.random() * 0.01 + 0.004, f: Math.random() * Math.PI * 2 };
+    scene.add(m); debris.push(m);
+  }
+
+  // Layout: push core right on wide screens
+  function layout() {
+    const wide = innerWidth > 900;
+    core.position.x = wide ? 3.6 : 0;
+    core.scale.setScalar(wide ? 1 : 0.75);
+  }
+  layout();
+
+  // Interaction state
+  let tx = 0, ty = 0, sx = 0, sy = 0, scrollK = 0;
+  addEventListener("mousemove", e => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; });
+  addEventListener("scroll", () => { scrollK = scrollY / Math.max(1, document.body.scrollHeight - innerHeight); }, { passive: true });
+  addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight); layout();
+  });
+
+  const clock = new THREE.Clock();
+  const v = new THREE.Vector3();
+  function animate() {
+    const t = clock.getElapsedTime();
+    sx += (tx - sx) * 0.05; sy += (ty - sy) * 0.05;
+
+    // Morph the icosahedron with layered sine "noise"
+    const arr = icoGeo.attributes.position.array;
+    for (let i = 0; i < arr.length; i += 3) {
+      v.set(basePos[i], basePos[i + 1], basePos[i + 2]).normalize();
+      const d = 2 + 0.18 * Math.sin(v.x * 3 + t * 1.2) * Math.cos(v.y * 3 + t) + 0.1 * Math.sin(v.z * 5 + t * 2);
+      arr[i] = v.x * d; arr[i + 1] = v.y * d; arr[i + 2] = v.z * d;
+    }
+    icoGeo.attributes.position.needsUpdate = true;
+
+    // Core spins, reacts to mouse, and travels with scroll
+    core.rotation.y = t * 0.15 + sx * 0.6 + scrollK * Math.PI * 2;
+    core.rotation.x = sy * 0.4 + scrollK * Math.PI;
+    core.position.y = -scrollK * 4 + Math.sin(t * 0.8) * 0.15;
+    inner.rotation.y = -t * 0.4;
+    ico.material.color.copy(C1).lerp(C2, (Math.sin(t * 0.5) + 1) / 2 * 0.6);
+    rings.forEach((r, i) => { r.rotation.z = t * (0.3 + i * 0.15) * (i % 2 ? -1 : 1); });
+
+    stars.rotation.y = t * 0.02 + sx * 0.08;
+    stars.rotation.x = sy * 0.05;
+    debris.forEach(d => {
+      d.rotation.x += d.userData.s; d.rotation.y += d.userData.s * 1.3;
+      d.position.y += Math.sin(t + d.userData.f) * 0.003;
+    });
+
+    // Camera parallax + dolly on scroll
+    camera.position.x += (sx * 1.2 - camera.position.x) * 0.05;
+    camera.position.y += (-sy * 0.8 - scrollK * 6 - camera.position.y) * 0.05;
+    camera.position.z = 9 - Math.sin(scrollK * Math.PI) * 2;
+    camera.lookAt(0, -scrollK * 6, 0);
+
+    renderer.render(scene, camera);
+    if (!reduceMotion) requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
 </body>
-
 </html>
